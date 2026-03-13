@@ -1,0 +1,111 @@
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1D21;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6B7885;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DC2626;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* Code block styling */
+pre {
+  scrollbar-width: thin;
+  scrollbar-color: #6B7885 #1A1D21;
+}
+
+/* Font family definitions */
+.font-heading {
+  font-family: 'Chiron Hei HK', sans-serif;
+}
+
+.font-heading-alt {
+  font-family: 'Hedvig Letters Sans', sans-serif;
+}
+
+.font-body {
+  font-family: 'Quattrocento Sans', sans-serif;
+}
+
+.font-caption {
+  font-family: 'Coda', sans-serif;
+}
+
+/* Animation for floating elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #DC2626 0%, #A9B4C2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Table styling */
+table {
+  border-collapse: collapse;
+}
+
+/* Tab styling */
+[data-state="active"] {
+  font-weight: 600;
+}
+
+/* Button focus styling */
+button:focus-visible {
+  outline: 2px solid #DC2626;
+  outline-offset: 2px;
+}
+
+/* Link styling */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .font-heading {
+    letter-spacing: -0.02em;
+  }
+}

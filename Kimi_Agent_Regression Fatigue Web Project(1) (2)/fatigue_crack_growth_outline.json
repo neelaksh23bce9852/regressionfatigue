@@ -1,0 +1,88 @@
+{
+  "pages": [
+    {
+      "number": 1,
+      "type": "cover",
+      "title": "Fatigue Crack Growth Rate Analysis",
+      "content": "Linear Regression Approach in Fracture Mechanics"
+    },
+    {
+      "number": 2,
+      "type": "content",
+      "title": "Introduction to Regression and Fatigue Analysis",
+      "content": "This page introduces fundamental concepts of regression analysis and fatigue in materials. It explains how regression techniques are applied to predict material behavior under cyclic loading, establishing the foundation for understanding crack propagation mechanisms and the importance of statistical modeling in fracture mechanics."
+    },
+    {
+      "number": 3,
+      "type": "content",
+      "title": "Theoretical Foundations of Fatigue Crack Growth",
+      "content": "This page presents the core theoretical framework including the Paris-Erdogan Law, the three distinct regions of crack growth (threshold, Paris region, and unstable fracture), and the relationship between crack growth rate and stress intensity factor range. It establishes the mathematical basis for linear regression application in log-log space."
+    },
+    {
+      "number": 4,
+      "type": "content",
+      "title": "Experimental Data and Methodology",
+      "content": "This page details the experimental setup following ASTM E647 standards, the Compact Tension specimen configuration, and the data acquisition process. It presents the raw crack length versus cycles data and explains the Secant Method for numerical differentiation to calculate crack growth rates."
+    },
+    {
+      "number": 5,
+      "type": "content",
+      "title": "Data Reduction: Secant Method Implementation",
+      "content": "This page demonstrates the step-by-step application of the Secant Method for calculating crack growth rates from discrete experimental data. It shows the manual calculations for da/dN and stress intensity factor range, including unit conversions and the mathematical formulas used in the process."
+    },
+    {
+      "number": 6,
+      "type": "content",
+      "title": "Python Implementation: Data Processing and Visualization",
+      "content": "This page provides complete Python code for implementing the Secant Method, calculating stress intensity factors, performing linear regression, and visualizing the results. The code demonstrates automated data processing, statistical analysis, and generation of publication-quality plots for fatigue crack growth analysis."
+    },
+    {
+      "number": 7,
+      "type": "content",
+      "title": "Linear Regression Analysis and Paris Law Constants",
+      "content": "This page presents the linear regression methodology applied to log-transformed data, showing the mathematical derivation of Paris Law constants C and m. It includes the step-by-step calculation process, interpretation of results, and the physical significance of the Paris exponent in characterizing material behavior."
+    },
+    {
+      "number": 8,
+      "type": "content",
+      "title": "Critical Analysis and Engineering Implications",
+      "content": "This page examines the limitations of the Secant Method and linear regression approach, discussing noise sensitivity and the need for more sophisticated techniques. It provides recommendations for serious engineering analysis, including the Incremental Polynomial Method and advanced constitutive models for comprehensive material characterization."
+    },
+    {
+      "number": 9,
+      "type": "content",
+      "title": "Machine Learning Concepts: Linear Regression Fundamentals",
+      "content": "This page provides a comprehensive summary of linear regression as a supervised learning technique. It covers the mathematical formulation, assumptions, evaluation metrics (R-squared, MSE, RMSE), and applications in engineering and materials science. The content explains how linear regression establishes relationships between independent and dependent variables through least-squares optimization."
+    },
+    {
+      "number": 10,
+      "type": "content",
+      "title": "Supervised vs Unsupervised Learning Paradigms",
+      "content": "This page contrasts supervised learning (using labeled data for prediction) with unsupervised learning (discovering patterns in unlabeled data). It explains how supervised techniques like regression and classification require ground truth data, while unsupervised methods like clustering and dimensionality reduction reveal hidden structures without prior labeling."
+    },
+    {
+      "number": 11,
+      "type": "content",
+      "title": "Support Vector Machine: Classification and Regression",
+      "content": "This page summarizes Support Vector Machine principles, explaining how SVM finds optimal hyperplanes for classification and regression tasks. It covers the concept of maximum margin, kernel tricks for non-linear problems, and the difference between hard and soft margin classification. Applications in engineering analysis and materials characterization are highlighted."
+    },
+    {
+      "number": 12,
+      "type": "content",
+      "title": "K-Nearest Neighbors: Instance-Based Learning",
+      "content": "This page presents KNN as a non-parametric algorithm that classifies or predicts based on the k closest training examples. It explains distance metrics, the choice of k value, and how KNN handles both classification and regression tasks. The simplicity and effectiveness of KNN for pattern recognition in materials data are emphasized."
+    },
+    {
+      "number": 13,
+      "type": "content",
+      "title": "Decision Trees and Random Forest Ensemble Methods",
+      "content": "This page covers decision trees as interpretable models that split data based on feature values, and random forests as ensemble methods combining multiple trees for improved accuracy and robustness. It explains concepts like information gain, Gini impurity, bagging, and feature importance, demonstrating how these methods handle complex non-linear relationships in engineering data."
+    },
+    {
+      "number": 14,
+      "type": "final",
+      "title": "Precision in Analysis, Integrity in Engineering",
+      "content": "The journey from raw experimental data to meaningful engineering insights requires rigorous methodology, statistical validation, and critical evaluation of limitations. Linear regression serves as a foundational tool, but comprehensive analysis demands understanding of both its power and constraints."
+    }
+  ]
+}

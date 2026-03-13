@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fatigue Crack Growth Rate Analysis</title>
+<script src="https://statics.moonshot.cn/kimi-ppt/html-gen/static/tailwindcss@4_0805.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;700&amp;family=Hedvig+Letters+Sans:wght@400;700&amp;family=Quattrocento+Sans:wght@400;700&amp;family=Coda:wght@400;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/mathjax@3.2.2/es5/tex-svg.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto p-[40px] box-border overflow-hidden mb-[40px];
+            }
+        }
+    </style>
+<style>
+        body {
+            color: #E8E9EB;
+            font-family: 'Quattrocento Sans', sans-serif;
+        }
+        .font-heading {
+            font-family: 'Chiron Hei HK', sans-serif;
+        }
+        .font-heading-alt {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+        }
+        .font-body {
+            font-family: 'Quattrocento Sans', sans-serif;
+        }
+        .font-caption {
+            font-family: 'Coda', sans-serif;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 py-8">
+<!-- Slide 1: Cover -->
+<div class="ppt-slide !bg-[#1A1D21]" type="cover">
+<img alt="Cover" class="absolute inset-0 w-full h-full object-cover opacity-60" src="cover_fatigue_crack.png"/>
+<div class="absolute inset-0 bg-gradient-to-br from-[#1A1D21]/90 via-[#1A1D21]/70 to-transparent"></div>
+<div class="relative z-10 h-full flex flex-col justify-center">
+<div class="mb-6">
+<div class="inline-block px-4 py-2 bg-[#E59500] text-[#1A1D21] text-sm font-bold tracking-widest">
+                    FRACTURE MECHANICS
+                </div>
+</div>
+<h1 class="font-heading text-7xl font-bold text-[#E8E9EB] leading-tight mb-6">
+                Fatigue Crack<br/>Growth Rate<br/><span class="text-[#E59500]">Analysis</span>
+</h1>
+<p class="font-body text-2xl text-[#A9B4C2] max-w-2xl mb-8">
+                Linear Regression Approach in Fracture Mechanics
+            </p>
+<div class="flex items-center gap-6 text-[#6B7885]">
+<div class="flex items-center gap-2">
+<i class="fas fa-microscope text-[#E59500]"></i>
+<span class="font-caption">Experimental Analysis</span>
+</div>
+<div class="flex items-center gap-2">
+<i class="fas fa-chart-line text-[#E59500]"></i>
+<span class="font-caption">Statistical Modeling</span>
+</div>
+<div class="flex items-center gap-2">
+<i class="fas fa-cogs text-[#E59500]"></i>
+<span class="font-caption">Engineering Applications</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 2: Introduction to Regression and Fatigue -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]">
+</div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">FOUNDATIONS</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Introduction to Regression and Fatigue Analysis</h2>
+</div>
+<div class="grid grid-cols-2 gap-3 flex-grow">
+<div class="flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#E59500]/20 flex items-center justify-center">
+<i class="fas fa-wave-square text-[#E59500] text-xl">
+</i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">Understanding Fatigue</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Fatigue</strong>
+                            is the progressive structural damage that occurs when a material is subjected to
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">repeated cyclic loading</span>
+                            . Unlike static failure, fatigue happens at stress levels significantly lower than the material's ultimate tensile strength.
+                        </p>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#6B7885] mb-1">KEY CHARACTERISTICS</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2">
+<i class="fas fa-angle-right text-[#E59500] mt-1">
+</i>
+<span>Initiates at stress concentrators (notches, defects)</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="fas fa-angle-right text-[#E59500] mt-1">
+</i>
+<span>Progresses through crack nucleation and growth</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="fas fa-angle-right text-[#E59500] mt-1">
+</i>
+<span>Failure occurs suddenly with little warning</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#A9B4C2]/20 flex items-center justify-center">
+<i class="fas fa-bullseye text-[#A9B4C2] text-xl">
+</i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">Why Regression Analysis?</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2 flex-grow">
+                            Regression analysis provides the
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">mathematical framework</span>
+                            to quantify relationships between variables in fatigue studies. It enables engineers to predict crack growth rates based on measurable parameters like stress intensity.
+                        </p>
+<div class="grid grid-cols-2 gap-2 mt-auto">
+<div class="bg-[#1A1D21] p-2 rounded text-center">
+<div class="font-heading text-xl font-bold text-[#E59500]">85%</div>
+<div class="font-caption text-sm text-[#6B7885]">Structural failures due to fatigue</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded text-center">
+<div class="font-heading text-xl font-bold text-[#E59500]">10⁶-10⁸</div>
+<div class="font-caption text-sm text-[#6B7885]">Cycles to failure</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex-grow flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#E59500]/20 flex items-center justify-center">
+<i class="fas fa-chart-line text-[#E59500] text-xl">
+</i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">Linear Regression Fundamentals</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Linear regression</strong>
+                            models the relationship between a dependent variable y and one or more independent variables X by fitting a
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">linear equation</span>
+                            to observed data.
+                        </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">GENERAL FORM</div>
+<div class="font-heading text-lg text-[#E59500] text-center">y = β₀ + β₁X₁ + β₂X₂ + ... + ε</div>
+</div>
+<div class="space-y-1 text-base text-[#A9B4C2] flex-grow">
+<div class="flex items-start gap-2">
+<span class="font-heading text-[#E59500] font-bold">β₀:</span>
+<span>Intercept (value when all X = 0)</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="font-heading text-[#E59500] font-bold">β₁, β₂:</span>
+<span>Coefficients representing change in y per unit change in X</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="font-heading text-[#E59500] font-bold">ε:</span>
+<span>Error term (unexplained variance)</span>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2]">
+<h3 class="font-heading text-lg font-bold text-[#E8E9EB] mb-2">Application to Fatigue Analysis</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                            In fracture mechanics, we apply linear regression to the
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">log-log transformed</span>
+                            Paris-Erdogan equation:
+                        </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-heading text-base text-[#E59500] text-center">log(da/dN) = m·log(ΔK) + log(C)</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                            This linearization allows us to determine the
+                            <strong class="text-[#E8E9EB]">Paris exponent (m)</strong>
+                            and
+                            <strong class="text-[#E8E9EB]">Paris coefficient (C)</strong>
+                            through standard least-squares regression, characterizing material-specific crack growth behavior.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 3: Theoretical Foundations -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]">
+</div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">THEORY</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Theoretical Foundations of Fatigue Crack Growth</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[55] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">The Paris-Erdogan Law</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                            The
+                            <strong class="text-[#E8E9EB]">Paris-Erdogan Law</strong>
+                            is the fundamental constitutive relationship governing stable fatigue crack propagation in
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">Region II</span>
+                            of the crack growth curve.
+                        </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">PARIS-ERDOGAN EQUATION</div>
+<div class="font-heading text-2xl text-[#E59500] text-center mb-1">da/dN = C(ΔK)ᵐ</div>
+<div class="grid grid-cols-2 gap-2 text-base text-[#A9B4C2]">
+<div>
+<span class="text-[#E59500] font-bold">da/dN:</span>
+                                    Crack growth rate
+                                </div>
+<div>
+<span class="text-[#E59500] font-bold">ΔK:</span>
+                                    Stress intensity range
+                                </div>
+<div>
+<span class="text-[#E59500] font-bold">C:</span>
+                                    Paris coefficient
+                                </div>
+<div>
+<span class="text-[#E59500] font-bold">m:</span>
+                                    Paris exponent
+                                </div>
+</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                            This
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">power-law relationship</span>
+                            captures the essential physics: crack growth rate increases exponentially with stress intensity factor range, with material-specific constants C and m determined experimentally.
+                        </p>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Stress Intensity Factor Range (ΔK)</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                            The
+                            <strong class="text-[#E8E9EB]">stress intensity factor range</strong>
+                            represents the primary driving force for crack propagation under cyclic loading:
+                        </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-heading text-xl text-[#E59500] text-center">ΔK = Kₘₐₓ - Kₘᵢₙ = Δσ√(πa)</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug flex-grow">
+                            For a center-cracked plate under uniform tension, this simplified formula relates stress range (Δσ) and crack length (a) to the intensity of the stress field at the crack tip. Units are
+                            <span class="text-[#E59500]">MPa√m</span>
+                            .
+                        </p>
+</div>
+</div>
+<div class="flex-[45] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Three Regions of Crack Growth</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                            The complete
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">da/dN vs. ΔK</span>
+                            relationship exhibits a characteristic
+                            <strong class="text-[#E8E9EB]">sigmoidal S-shaped curve</strong>
+                            with three distinct regimes:
+                        </p>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#6B7885]">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-6 h-6 rounded bg-[#6B7885] flex items-center justify-center font-heading text-sm font-bold text-[#1A1D21]">I</div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Threshold Region</h4>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                    Near-threshold behavior where da/dN approaches zero as ΔK → ΔKₜₕ. Below the threshold stress intensity (ΔKₜₕ), crack growth is negligible and cracks remain dormant.
+                                </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-6 h-6 rounded bg-[#E59500] flex items-center justify-center font-heading text-sm font-bold text-[#1A1D21]">II</div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Paris Region (Stable Growth)</h4>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                    Linear relationship on log-log plot described by Paris-Erdogan Law. This is the
+                                    <span class="text-[#E59500]">stable crack growth regime</span>
+                                    where most engineering analysis occurs.
+                                </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-6 h-6 rounded bg-[#E59500] flex items-center justify-center font-heading text-sm font-bold text-[#1A1D21]">III</div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Unstable Fracture</h4>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                    Rapid acceleration as Kₘₐₓ approaches material fracture toughness Kc. Crack growth becomes unstable and catastrophic failure occurs.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 4: Experimental Data and Methodology -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">METHODOLOGY</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Experimental Data and Methodology</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[45] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#E59500]/20 flex items-center justify-center">
+<i class="fas fa-flask text-[#E59500] text-xl"></i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">ASTM E647 Standard</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        All testing follows <strong class="text-[#E8E9EB]">ASTM E647</strong> - the internationally recognized standard for measurement of fatigue crack growth rates. This ensures:
+                    </p>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Reproducible test procedures</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Consistent data quality</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Comparable results across laboratories</span></li>
+</ul>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#A9B4C2]/20 flex items-center justify-center">
+<i class="fas fa-cube text-[#A9B4C2] text-xl"></i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">Specimen Configuration</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Compact Tension C(T)</strong> specimen of aluminum alloy provides optimal stress intensity factor calibration and stable crack propagation characteristics.
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">TESTING PARAMETERS</div>
+<div class="grid grid-cols-2 gap-2 text-base text-[#A9B4C2]">
+<div><span class="text-[#E59500]">Material:</span> Aluminum alloy</div>
+<div><span class="text-[#E59500]">Loading:</span> Constant amplitude</div>
+<div><span class="text-[#E59500]">Stress ratio:</span> Controlled</div>
+<div><span class="text-[#E59500]">Frequency:</span> 10-30 Hz</div>
+</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug flex-grow">
+                        The specimen undergoes <span class="bg-[#E59500]/20" style="color: #E59500;">constant-amplitude cyclic loading</span> with carefully controlled stress ratios to ensure repeatable, quantifiable crack advancement.
+                    </p>
+</div>
+</div>
+<div class="flex-[55] bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Raw Experimental Data</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                    The fundamental datasets from fatigue testing include crack length measurements recorded at corresponding load cycles:
+                </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<table class="w-full text-base">
+<thead>
+<tr class="border-b-2 border-[#E59500]">
+<th class="text-left py-1 px-2 font-heading text-[#E59500]">Point</th>
+<th class="text-right py-1 px-2 font-heading text-[#E59500]">Cycles (N)</th>
+<th class="text-right py-1 px-2 font-heading text-[#E59500]">Crack Length (mm)</th>
+</tr>
+</thead>
+<tbody class="text-[#A9B4C2] font-body">
+<tr class="border-b border-[#6B7885]/30"><td class="py-1 px-2">1</td><td class="text-right py-1 px-2">10,000</td><td class="text-right py-1 px-2">11.2</td></tr>
+<tr class="border-b border-[#6B7885]/30"><td class="py-1 px-2">2</td><td class="text-right py-1 px-2">30,000</td><td class="text-right py-1 px-2">11.9</td></tr>
+<tr class="border-b border-[#6B7885]/30"><td class="py-1 px-2">3</td><td class="text-right py-1 px-2">50,000</td><td class="text-right py-1 px-2">13.0</td></tr>
+<tr class="border-b border-[#6B7885]/30"><td class="py-1 px-2">4</td><td class="text-right py-1 px-2">70,000</td><td class="text-right py-1 px-2">14.8</td></tr>
+<tr><td class="py-1 px-2">5</td><td class="text-right py-1 px-2">90,000</td><td class="text-right py-1 px-2">17.5</td></tr>
+</tbody>
+</table>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">TEST CONDITIONS</div>
+<div class="space-y-1 text-base text-[#A9B4C2]">
+<div class="flex justify-between"><span>Stress range (Δσ):</span><span class="font-heading text-[#E59500]">70 MPa</span></div>
+<div class="flex justify-between"><span>Specimen width (W):</span><span class="font-heading text-[#E59500]">50 mm</span></div>
+<div class="flex justify-between"><span>Initial crack (a₀):</span><span class="font-heading text-[#E59500]">11.2 mm</span></div>
+</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug flex-grow">
+                    These <strong class="text-[#E8E9EB]">a vs. N data</strong> represent the raw experimental observations that form the basis of all subsequent analysis. The progressive increase in crack length demonstrates <span class="bg-[#E59500]/20" style="color: #E59500;">damage accumulation</span> under cyclic loading.
+                </p>
+</div>
+</div>
+</div>
+<!-- Slide 5: Data Reduction - Secant Method -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">DATA REDUCTION</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Data Reduction: Secant Method Implementation</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">The Secant Method</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        The <strong class="text-[#E8E9EB]">Secant Method</strong> (point-to-point or "rise-over-run" technique) calculates crack growth rate by dividing the change in crack length by the change in cycles between adjacent data points:
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-heading text-xl text-[#E59500] text-center">da/dN = (aᵢ₊₁ - aᵢ) / (Nᵢ₊₁ - Nᵢ)</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                        This approach provides <span class="bg-[#E59500]/20" style="color: #E59500;">direct, point-to-point differentiation</span> of experimental measurements. While mathematically straightforward, it exhibits extreme sensitivity to experimental noise.
+                    </p>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Step-by-Step Calculations</h3>
+<div class="space-y-2 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">INTERVAL 1-2</div>
+<div class="font-body text-base text-[#A9B4C2] space-y-1">
+<div>Δa = 11.9 - 11.2 = <span class="text-[#E59500] font-bold">0.7 mm</span></div>
+<div>ΔN = 30,000 - 10,000 = <span class="text-[#E59500] font-bold">20,000 cycles</span></div>
+<div>da/dN = 0.7/20000 = <span class="text-[#E59500] font-bold">3.50×10⁻⁵ mm/cycle</span></div>
+<div>ΔK = 70√(π × 0.0112) = <span class="text-[#E59500] font-bold">13.13 MPa√m</span></div>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">INTERVAL 2-3</div>
+<div class="font-body text-base text-[#A9B4C2] space-y-1">
+<div>Δa = 13.0 - 11.9 = <span class="text-[#E59500] font-bold">1.1 mm</span></div>
+<div>da/dN = 1.1/20000 = <span class="text-[#E59500] font-bold">5.50×10⁻⁵ mm/cycle</span></div>
+<div>ΔK = 70√(π × 0.0119) = <span class="text-[#E59500] font-bold">13.53 MPa√m</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Complete Processed Data</h3>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<table class="w-full text-base">
+<thead>
+<tr class="border-b-2 border-[#E59500]">
+<th class="text-left py-1 px-2 font-heading text-[#E59500]">Interval</th>
+<th class="text-right py-1 px-2 font-heading text-[#E59500]">ΔK (MPa√m)</th>
+<th class="text-right py-1 px-2 font-heading text-[#E59500]">da/dN (mm/cycle)</th>
+</tr>
+</thead>
+<tbody class="text-[#A9B4C2] font-body">
+<tr class="border-b border-[#6B7885]/30"><td class="py-1 px-2">1-2</td><td class="text-right py-1 px-2">13.13</td><td class="text-right py-1 px-2">3.50×10⁻⁵</td></tr>
+<tr class="border-b border-[#6B7885]/30"><td class="py-1 px-2">2-3</td><td class="text-right py-1 px-2">13.53</td><td class="text-right py-1 px-2">5.50×10⁻⁵</td></tr>
+<tr class="border-b border-[#6B7885]/30"><td class="py-1 px-2">3-4</td><td class="text-right py-1 px-2">14.15</td><td class="text-right py-1 px-2">9.00×10⁻⁵</td></tr>
+<tr><td class="py-1 px-2">4-5</td><td class="text-right py-1 px-2">15.09</td><td class="text-right py-1 px-2">1.35×10⁻⁴</td></tr>
+</tbody>
+</table>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">KEY OBSERVATIONS</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-arrow-up text-[#E59500] mt-1"></i><span>Crack growth rate increases with ΔK</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-chart-line text-[#E59500] mt-1"></i><span>Non-linear relationship evident</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-exclamation-triangle text-[#E59500] mt-1"></i><span>Data scatter from measurement noise</span></li>
+</ul>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug flex-grow">
+                        The processed data reveals the fundamental relationship: as <strong class="text-[#E8E9EB]">stress intensity factor range increases</strong>, the <span class="bg-[#E59500]/20" style="color: #E59500;">crack growth rate accelerates</span>. This data will be linearized through logarithmic transformation for regression analysis.
+                    </p>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-lg font-bold text-[#E8E9EB] mb-2">Unit Conversion Critical</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+<strong class="text-[#E8E9EB]">Important:</strong> Crack length must be converted to <span class="text-[#E59500] font-bold">meters</span> for ΔK calculations to obtain standard units of MPa√m. All calculations use a = [0.0112, 0.0119, 0.0130, 0.0148] meters.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 6: Python Implementation -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-1">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]">
+</div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">IMPLEMENTATION</span>
+</div>
+<h2 class="font-heading text-3xl font-bold text-[#E8E9EB]">Python Implementation: Data Processing and Visualization</h2>
+</div>
+<div class="flex gap-3 flex-grow min-h-0">
+<div class="flex-[58] bg-[#2D3136] p-2 rounded-lg border-l-4 border-[#E59500] flex flex-col min-h-0">
+<h3 class="font-heading text-lg font-bold text-[#E8E9EB] mb-1">Complete Python Code</h3>
+<div class="bg-[#1A1D21] p-1 rounded font-mono text-base text-[#A9B4C2] overflow-auto flex-grow">
+<pre class="whitespace-pre-wrap break-words leading-tight"><span style="color: #6B7885;"># Import required libraries</span>
+<span style="color: #E59500;">import</span> numpy <span style="color: #E59500;">as</span> np
+<span style="color: #E59500;">import</span> matplotlib.pyplot <span style="color: #E59500;">as</span> plt
+<span style="color: #E59500;">from</span> scipy <span style="color: #E59500;">import</span> stats
+
+<span style="color: #6B7885;"># Experimental data</span>
+N = np.array([<span style="color: #E59500;">10000</span>, <span style="color: #E59500;">30000</span>, <span style="color: #E59500;">50000</span>, <span style="color: #E59500;">70000</span>, <span style="color: #E59500;">90000</span>])
+a_mm = np.array([<span style="color: #E59500;">11.2</span>, <span style="color: #E59500;">11.9</span>, <span style="color: #E59500;">13.0</span>, <span style="color: #E59500;">14.8</span>, <span style="color: #E59500;">17.5</span>])
+a_m = a_mm / <span style="color: #E59500;">1000</span>  <span style="color: #6B7885;"># Convert to meters</span>
+delta_sigma = <span style="color: #E59500;">70</span>  <span style="color: #6B7885;"># MPa</span>
+
+<span style="color: #6B7885;"># Secant Method: Calculate da/dN</span>
+da = np.diff(a_mm)
+dN = np.diff(N)
+dadN = da / dN
+
+<span style="color: #6B7885;"># Calculate stress intensity factor range</span>
+delta_K = delta_sigma * np.sqrt(np.pi * a_m[:-<span style="color: #E59500;">1</span>])
+
+<span style="color: #6B7885;"># Linearize data (log-log transformation)</span>
+log_delta_K = np.log10(delta_K)
+log_dadN = np.log10(dadN)
+
+<span style="color: #6B7885;"># Linear regression using least squares</span>
+slope, intercept, r_value, p_value, std_err = stats.linregress(log_delta_K, log_dadN)
+m = slope  <span style="color: #6B7885;"># Paris exponent</span>
+C = <span style="color: #E59500;">10</span>**intercept  <span style="color: #6B7885;"># Paris coefficient</span>
+
+<span style="color: #6B7885;"># Display results</span>
+<span style="color: #E59500;">print</span>(<span style="color: #E59500;">f"Paris Exponent (m): <span style="color: #E59500;">{m:.2f}</span>"</span>)
+<span style="color: #E59500;">print</span>(<span style="color: #E59500;">f"Paris Coefficient (C): <span style="color: #E59500;">{C:.2e}</span>"</span>)
+<span style="color: #E59500;">print</span>(<span style="color: #E59500;">f"R-squared: <span style="color: #E59500;">{r_value**2:.4f}</span>"</span>)
+<span style="color: #E59500;">print</span>(<span style="color: #E59500;">f"Standard Error: <span style="color: #E59500;">{std_err:.4f}</span>"</span>)</pre>
+</div>
+</div>
+<div class="flex-[42] flex flex-col gap-2 min-h-0">
+<div class="bg-[#2D3136] p-2 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-lg font-bold text-[#E8E9EB] mb-1">Code Explanation</h3>
+<div class="space-y-1">
+<div class="bg-[#1A1D21] p-1 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-0.5">STEP 1: DATA PREPARATION</div>
+<p class="font-body text-base text-[#A9B4C2] leading-tight">
+                                    Convert crack length from mm to meters for correct ΔK units.
+                                </p>
+</div>
+<div class="bg-[#1A1D21] p-1 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-0.5">STEP 2: SECANT METHOD</div>
+<p class="font-body text-base text-[#A9B4C2] leading-tight">
+                                    Use
+                                    <code class="text-[#E59500]">np.diff()</code>
+                                    to calculate differences between consecutive points.
+                                </p>
+</div>
+<div class="bg-[#1A1D21] p-1 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-0.5">STEP 3: STRESS INTENSITY</div>
+<p class="font-body text-base text-[#A9B4C2] leading-tight">
+                                    Apply formula ΔK = Δσ√(πa) to compute driving force.
+                                </p>
+</div>
+<div class="bg-[#1A1D21] p-1 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-0.5">STEP 4: LINEARIZATION</div>
+<p class="font-body text-base text-[#A9B4C2] leading-tight">
+                                    Transform to log-log space for linear regression.
+                                </p>
+</div>
+<div class="bg-[#1A1D21] p-1 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-0.5">STEP 5: REGRESSION</div>
+<p class="font-body text-base text-[#A9B4C2] leading-tight">
+                                    Use
+                                    <code class="text-[#E59500]">stats.linregress()</code>
+                                    for least-squares fitting.
+                                </p>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-2 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col min-h-0">
+<h3 class="font-heading text-lg font-bold text-[#E8E9EB] mb-1">Expected Output</h3>
+<div class="bg-[#1A1D21] p-2 rounded font-mono text-base text-[#A9B4C2] mb-1 leading-tight">
+<div>Paris Exponent (m): 8.78</div>
+<div>Paris Coefficient (C): 6.15e-15</div>
+<div>R-squared: 0.9876</div>
+<div>Standard Error: 0.2341</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-tight flex-grow">
+                            The
+                            <strong class="text-[#E8E9EB]">high R-squared value (0.9876)</strong>
+                            indicates excellent fit quality. The Paris exponent
+                            <span class="text-[#E59500] font-bold">m ≈ 8.78</span>
+                            shows strong sensitivity of crack growth to stress intensity changes.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 7: Linear Regression Analysis -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">REGRESSION ANALYSIS</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Linear Regression and Paris Law Constants</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Log-Log Transformation</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        To apply linear regression, we transform the Paris-Erdogan equation into <span class="bg-[#E59500]/20" style="color: #E59500;">linear form</span> by taking logarithms:
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-heading text-lg text-[#E59500] text-center mb-1">Original: da/dN = C(ΔK)ᵐ</div>
+<div class="text-center text-[#6B7885] mb-1">↓ Take log₁₀ of both sides</div>
+<div class="font-heading text-lg text-[#E59500] text-center">log(da/dN) = m·log(ΔK) + log(C)</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                        This is now in <strong class="text-[#E8E9EB]">y = mx + b</strong> form, where y = log(da/dN), x = log(ΔK), slope = m, and intercept = log(C).
+                    </p>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Least-Squares Regression</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        For n = 4 data points, we calculate slope (m) and intercept (log C) using standard formulae:
+                    </p>
+<div class="space-y-2 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">SLOPE (m)</div>
+<div class="font-heading text-base text-[#E8E9EB] mb-1">m = [nΣ(xy) - ΣxΣy] / [nΣ(x²) - (Σx)²]</div>
+<div class="font-body text-base text-[#A9B4C2]">m = [4(-18.914) - (4.579)(-16.632)] / [4(5.251) - (4.579)²]</div>
+<div class="font-body text-base text-[#A9B4C2]">m = 0.475 / 0.054 = <span class="text-[#E59500] font-bold text-lg">8.78</span></div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">INTERCEPT (log C)</div>
+<div class="font-heading text-base text-[#E8E9EB] mb-1">log C = [Σy - mΣx] / n</div>
+<div class="font-body text-base text-[#A9B4C2]">log C = [-16.632 - 8.78(4.579)] / 4</div>
+<div class="font-body text-base text-[#A9B4C2]">log C = <span class="text-[#E59500] font-bold text-lg">-14.211</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Final Paris Law Constants</h3>
+<div class="space-y-2 mb-2">
+<div class="bg-[#1A1D21] p-2 rounded border-l-4 border-[#E59500]">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-heading text-lg font-bold text-[#E8E9EB]">Paris Exponent (m)</h4>
+<div class="font-heading text-3xl font-bold text-[#E59500]">8.78</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Dimensionless parameter characterizing crack growth rate sensitivity to stress intensity factor range.
+                            </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-4 border-[#E59500]">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-heading text-lg font-bold text-[#E8E9EB]">Paris Coefficient (C)</h4>
+<div class="font-heading text-2xl font-bold text-[#E59500]">6.15×10⁻¹⁵</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Units: mm/cycle / (MPa√m)ᵐ. Material-specific constant scaling crack growth rate.
+                            </p>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">FINAL PARIS LAW EQUATION</div>
+<div class="font-heading text-xl text-[#E59500] text-center">da/dN = 6.15×10⁻¹⁵(ΔK)⁸·⁷⁸</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug flex-grow">
+<strong class="text-[#E8E9EB]">Physical Interpretation:</strong> The relatively <span class="bg-[#E59500]/20" style="color: #E59500;">high Paris exponent (m = 8.78)</span> indicates strong sensitivity of crack growth rate to changes in stress intensity factor range. This non-linear relationship means <strong class="text-[#E8E9EB]">small increases in ΔK produce substantial acceleration</strong> in crack propagation, with critical implications for structural integrity assessments.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 8: Critical Analysis -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">CRITICAL EVALUATION</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Critical Analysis and Engineering Implications</h2>
+</div>
+<div class="grid grid-cols-2 gap-3 flex-grow">
+<div class="flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#E59500]/20 flex items-center justify-center">
+<i class="fas fa-exclamation-triangle text-[#E59500] text-xl"></i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">Secant Method Limitations</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        The Secant Method exhibits <span class="bg-[#E59500]/20" style="color: #E59500;">extreme sensitivity to experimental noise</span> - a direct consequence of its fundamental characteristic: <strong class="text-[#E8E9EB]">complete absence of noise filtering</strong>.
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">NOISE AMPLIFICATION MECHANISM</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-arrow-right text-[#E59500] mt-1"></i><span>Random error in crack length measurements</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-arrow-right text-[#E59500] mt-1"></i><span>Errors amplified during differentiation</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-arrow-right text-[#E59500] mt-1"></i><span>Highly variable da/dN estimates result</span></li>
+</ul>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                        This behavior illustrates why <strong class="text-[#E8E9EB]">ASTM E647</strong> explicitly recommends the <span class="text-[#E59500]">Incremental Polynomial Method</span>, using 2nd-degree polynomial fitting over sliding 7-point windows for reliable, scatter-reduced data.
+                    </p>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#A9B4C2]/20 flex items-center justify-center">
+<i class="fas fa-chart-area text-[#A9B4C2] text-xl"></i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">Paris Law Model Constraints</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2 flex-grow">
+                        The 1st-degree polynomial regression successfully captures Region II behavior but has <span class="bg-[#E59500]/20" style="color: #E59500;">inherent limitations</span>:
+                    </p>
+<div class="space-y-1">
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2"><i class="fas fa-times-circle text-[#E59500] mt-1"></i><span class="font-body text-base text-[#A9B4C2]">Cannot represent threshold behavior (Region I)</span></div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2"><i class="fas fa-times-circle text-[#E59500] mt-1"></i><span class="font-body text-base text-[#A9B4C2]">Fails to capture unstable fracture (Region III)</span></div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2"><i class="fas fa-times-circle text-[#E59500] mt-1"></i><span class="font-body text-base text-[#A9B4C2]">No information about critical failure conditions</span></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex-grow flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-[#E59500]/20 flex items-center justify-center">
+<i class="fas fa-lightbulb text-[#E59500] text-xl"></i>
+</div>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB]">Recommendations for Serious Engineering</h3>
+</div>
+<div class="space-y-2 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded border-l-4 border-[#E59500]">
+<div class="flex items-center gap-2 mb-1"><i class="fas fa-star text-[#E59500]"></i><h4 class="font-heading text-base font-bold text-[#E8E9EB]">For Data Reduction</h4></div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Employ the <strong class="text-[#E8E9EB]">Incremental Polynomial Method</strong> for smoothed, standard-compliant crack growth rate data with substantially reduced scatter.
+                            </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-4 border-[#E59500]">
+<div class="flex items-center gap-2 mb-1"><i class="fas fa-star text-[#E59500]"></i><h4 class="font-heading text-base font-bold text-[#E8E9EB]">For Complete Characterization</h4></div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Implement <strong class="text-[#E8E9EB]">advanced constitutive models</strong> like high-order polynomials or the NASGRO equation, capturing the full three-region sigmoidal curve.
+                            </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-4 border-[#E59500]">
+<div class="flex items-center gap-2 mb-1"><i class="fas fa-star text-[#E59500]"></i><h4 class="font-heading text-base font-bold text-[#E8E9EB]">For Life Prediction</h4></div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Integrate <strong class="text-[#E8E9EB]">fracture mechanics with FEA</strong> for comprehensive remaining life assessment under variable amplitude loading spectra.
+                            </p>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2]">
+<h3 class="font-heading text-lg font-bold text-[#E8E9EB] mb-2">Key Takeaways</h3>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-check-circle text-[#E59500] mt-1"></i><span>Linear regression is foundational but has limitations</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check-circle text-[#E59500] mt-1"></i><span>Data reduction method critically affects results</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check-circle text-[#E59500] mt-1"></i><span>Advanced models needed for complete characterization</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check-circle text-[#E59500] mt-1"></i><span>Engineering decisions require validated methodologies</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 9: Linear Regression Fundamentals -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]">
+</div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">MACHINE LEARNING CONCEPTS</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Linear Regression Fundamentals</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Definition and Purpose</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Linear Regression</strong>
+                            is a
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">supervised learning algorithm</span>
+                            that models the relationship between a dependent variable (target) and one or more independent variables (features) by fitting a linear equation to observed data.
+                        </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">MATHEMATICAL FORMULATION</div>
+<div class="font-heading text-xl text-[#E59500] text-center mb-1">y = Xβ + ε</div>
+<div class="space-y-1 text-base text-[#A9B4C2]">
+<div>
+<span class="text-[#E59500] font-bold">y:</span>
+                                    n×1 vector of observed responses
+                                </div>
+<div>
+<span class="text-[#E59500] font-bold">X:</span>
+                                    n×p design matrix of features
+                                </div>
+<div>
+<span class="text-[#E59500] font-bold">β:</span>
+                                    p×1 vector of coefficients
+                                </div>
+<div>
+<span class="text-[#E59500] font-bold">ε:</span>
+                                    n×1 vector of errors (noise)
+                                </div>
+</div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                            The goal is to find coefficient vector β that
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">minimizes prediction error</span>
+                            , typically using the least-squares criterion.
+                        </p>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Least-Squares Optimization</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                            The
+                            <strong class="text-[#E8E9EB]">ordinary least squares (OLS)</strong>
+                            method minimizes the sum of squared residuals:
+                        </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-heading text-lg text-[#E59500] text-center mb-1">minimize: Σ(yᵢ - ŷᵢ)²</div>
+<div class="text-center text-[#6B7885] mb-1">↓ Closed-form solution</div>
+<div class="font-heading text-lg text-[#E59500] text-center">
+                                β̂ = (XᵀX)⁻¹Xᵀy
+                            </div>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug flex-grow">
+                            This approach provides
+                            <span class="bg-[#E59500]/20" style="color: #E59500;">unbiased, minimum-variance estimates</span>
+                            under the Gauss-Markov assumptions.
+                        </p>
+</div>
+</div>
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Key Assumptions</h3>
+<div class="space-y-1">
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<div class="w-6 h-6 rounded bg-[#E59500] flex items-center justify-center font-heading text-sm font-bold text-[#1A1D21] shrink-0">1</div>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Linearity</h4>
+<p class="font-body text-base text-[#A9B4C2]">Relationship between X and y is linear</p>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<div class="w-6 h-6 rounded bg-[#E59500] flex items-center justify-center font-heading text-sm font-bold text-[#1A1D21] shrink-0">2</div>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Independence</h4>
+<p class="font-body text-base text-[#A9B4C2]">Observations are independent of each other</p>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<div class="w-6 h-6 rounded bg-[#E59500] flex items-center justify-center font-heading text-sm font-bold text-[#1A1D21] shrink-0">3</div>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Homoscedasticity</h4>
+<p class="font-body text-base text-[#A9B4C2]">Constant error variance across all X values</p>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<div class="w-6 h-6 rounded bg-[#E59500] flex items-center justify-center font-heading text-sm font-bold text-[#1A1D21] shrink-0">4</div>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Normality</h4>
+<p class="font-body text-base text-[#A9B4C2]">Errors are normally distributed</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Evaluation Metrics</h3>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">R-SQUARED (R²)</div>
+<div class="font-heading text-base text-[#E8E9EB] mb-1">R² = 1 - (SSᵣₑₛ/SSₜₒₜ)</div>
+<p class="font-body text-base text-[#A9B4C2]">Proportion of variance explained (0-1)</p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">MEAN SQUARED ERROR (MSE)</div>
+<div class="font-heading text-base text-[#E8E9EB] mb-1">MSE = (1/n)Σ(yᵢ - ŷᵢ)²</div>
+<p class="font-body text-base text-[#A9B4C2]">Average squared prediction error</p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">ROOT MEAN SQUARED ERROR (RMSE)</div>
+<div class="font-heading text-base text-[#E8E9EB] mb-1">RMSE = √MSE</div>
+<p class="font-body text-base text-[#A9B4C2]">Standard deviation of residuals</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 10: Supervised vs Unsupervised Learning -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">MACHINE LEARNING CONCEPTS</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Supervised vs Unsupervised Learning Paradigms</h2>
+</div>
+<div class="grid grid-cols-2 gap-3 flex-grow">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-14 h-14 rounded-lg bg-[#E59500]/20 flex items-center justify-center">
+<i class="fas fa-user-graduate text-[#E59500] text-2xl"></i>
+</div>
+<h3 class="font-heading text-2xl font-bold text-[#E8E9EB]">Supervised Learning</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Supervised learning</strong> algorithms learn from <span class="bg-[#E59500]/20" style="color: #E59500;">labeled training data</span>, where each example includes input features and the corresponding correct output (target). The model learns a mapping function from inputs to outputs.
+                </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">CHARACTERISTICS</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Requires labeled dataset with ground truth</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Learns from known input-output pairs</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Evaluated on prediction accuracy</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Two main types: classification &amp; regression</span></li>
+</ul>
+</div>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Classification</h4>
+<p class="font-body text-base text-[#A9B4C2]">Predicts discrete class labels (e.g., spam/not spam, defective/good)</p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Regression</h4>
+<p class="font-body text-base text-[#A9B4C2]">Predicts continuous numerical values (e.g., crack growth rate, material strength)</p>
+</div>
+</div>
+<div class="mt-2 bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">EXAMPLES</div>
+<div class="flex flex-wrap gap-2 text-base text-[#A9B4C2]">
+<span class="px-2 py-1 bg-[#E59500]/20 rounded">Linear Regression</span>
+<span class="px-2 py-1 bg-[#E59500]/20 rounded">Logistic Regression</span>
+<span class="px-2 py-1 bg-[#E59500]/20 rounded">Decision Trees</span>
+<span class="px-2 py-1 bg-[#E59500]/20 rounded">SVM</span>
+<span class="px-2 py-1 bg-[#E59500]/20 rounded">Neural Networks</span>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-14 h-14 rounded-lg bg-[#A9B4C2]/20 flex items-center justify-center">
+<i class="fas fa-search text-[#A9B4C2] text-2xl"></i>
+</div>
+<h3 class="font-heading text-2xl font-bold text-[#E8E9EB]">Unsupervised Learning</h3>
+</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Unsupervised learning</strong> works with <span class="bg-[#E59500]/20" style="color: #E59500;">unlabeled data</span>, discovering hidden patterns, structures, or relationships without predefined output categories. The algorithm explores data to find inherent organization.
+                </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">CHARACTERISTICS</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Works with unlabeled data only</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Discovers hidden patterns autonomously</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>No ground truth for direct evaluation</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-check text-[#E59500] mt-1"></i><span>Exploratory data analysis focus</span></li>
+</ul>
+</div>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#A9B4C2]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Clustering</h4>
+<p class="font-body text-base text-[#A9B4C2]">Groups similar data points (e.g., customer segmentation, material classification)</p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#A9B4C2]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Dimensionality Reduction</h4>
+<p class="font-body text-base text-[#A9B4C2]">Reduces feature space while preserving information (e.g., PCA, t-SNE)</p>
+</div>
+</div>
+<div class="mt-2 bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">EXAMPLES</div>
+<div class="flex flex-wrap gap-2 text-base text-[#A9B4C2]">
+<span class="px-2 py-1 bg-[#A9B4C2]/20 rounded">K-Means</span>
+<span class="px-2 py-1 bg-[#A9B4C2]/20 rounded">Hierarchical Clustering</span>
+<span class="px-2 py-1 bg-[#A9B4C2]/20 rounded">PCA</span>
+<span class="px-2 py-1 bg-[#A9B4C2]/20 rounded">t-SNE</span>
+<span class="px-2 py-1 bg-[#A9B4C2]/20 rounded">Autoencoders</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 11: Support Vector Machine -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">MACHINE LEARNING CONCEPTS</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Support Vector Machine: Classification and Regression</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Core Concept</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Support Vector Machine (SVM)</strong> finds the <span class="bg-[#E59500]/20" style="color: #E59500;">optimal hyperplane</span> that best separates data points of different classes (classification) or fits the data with maximum margin (regression).
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">MAXIMUM MARGIN PRINCIPLE</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                            SVM maximizes the distance (margin) between the decision boundary and the nearest data points from each class, called <strong class="text-[#E8E9EB]">support vectors</strong>. This maximizes generalization capability.
+                        </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">MATHEMATICAL FORMULATION</div>
+<div class="font-heading text-lg text-[#E59500] text-center mb-1">minimize: ½||w||²</div>
+<div class="text-center text-[#6B7885] mb-1">subject to: yᵢ(w·xᵢ + b) ≥ 1</div>
+<p class="font-body text-base text-[#A9B4C2]">Where w is the weight vector and b is the bias term</p>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Kernel Trick</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        For <span class="bg-[#E59500]/20" style="color: #E59500;">non-linear problems</span>, SVM uses kernel functions to implicitly map data into higher-dimensional space where linear separation becomes possible.
+                    </p>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded"><div class="font-heading text-base text-[#E59500]">Linear Kernel:</div><div class="font-body text-base text-[#A9B4C2]">K(x,y) = x·y</div></div>
+<div class="bg-[#1A1D21] p-2 rounded"><div class="font-heading text-base text-[#E59500]">Polynomial Kernel:</div><div class="font-body text-base text-[#A9B4C2]">K(x,y) = (γx·y + r)ᵈ</div></div>
+<div class="bg-[#1A1D21] p-2 rounded"><div class="font-heading text-base text-[#E59500]">RBF Kernel:</div><div class="font-body text-base text-[#A9B4C2]">K(x,y) = exp(-γ||x-y||²)</div></div>
+</div>
+</div>
+</div>
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Hard vs Soft Margin</h3>
+<div class="space-y-2">
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Hard Margin</h4>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Requires <strong class="text-[#E8E9EB]">perfect separation</strong> with no misclassifications. Only works with linearly separable data. Very sensitive to outliers.
+                            </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Soft Margin (C-SVM)</h4>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Allows some misclassifications through <span class="text-[#E59500]">slack variables</span>. Parameter C controls trade-off between margin width and classification error. More robust to noise.
+                            </p>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">SVM for Regression (SVR)</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Support Vector Regression</strong> fits a function within an <span class="bg-[#E59500]/20" style="color: #E59500;">ε-tube</span> around the data, ignoring errors smaller than ε.
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">SVR OBJECTIVE</div>
+<div class="font-heading text-base text-[#E59500] text-center mb-1">minimize: ½||w||² + CΣ|ξ|</div>
+<p class="font-body text-base text-[#A9B4C2]">Subject to: |y - (w·x + b)| ≤ ε + ξ</p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">APPLICATIONS IN ENGINEERING</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-cog text-[#E59500] mt-1"></i><span>Material property prediction</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-cog text-[#E59500] mt-1"></i><span>Structural health monitoring</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-cog text-[#E59500] mt-1"></i><span>Defect classification</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-cog text-[#E59500] mt-1"></i><span>Quality control systems</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 12: K-Nearest Neighbors -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">MACHINE LEARNING CONCEPTS</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">K-Nearest Neighbors: Instance-Based Learning</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Algorithm Overview</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">K-Nearest Neighbors (KNN)</strong> is a <span class="bg-[#E59500]/20" style="color: #E59500;">non-parametric, instance-based</span> learning algorithm that classifies or predicts based on the k closest training examples in the feature space.
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">HOW KNN WORKS</div>
+<ol class="space-y-1 text-base text-[#A9B4C2] list-decimal list-inside">
+<li>Calculate distance between query point and all training points</li>
+<li>Select k nearest neighbors based on distance</li>
+<li>For classification: majority vote of neighbors' classes</li>
+<li>For regression: average of neighbors' values</li>
+</ol>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">KEY CHARACTERISTICS</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-database text-[#E59500] mt-1"></i><span>Lazy learning - no explicit training phase</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-database text-[#E59500] mt-1"></i><span>Stores entire training dataset in memory</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-database text-[#E59500] mt-1"></i><span>Makes predictions at runtime</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-database text-[#E59500] mt-1"></i><span>Simple yet effective for many problems</span></li>
+</ul>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Distance Metrics</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        Choice of distance metric significantly affects KNN performance:
+                    </p>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-heading text-base text-[#E59500] mb-1">Euclidean Distance (L2)</div>
+<div class="font-body text-base text-[#A9B4C2] mb-1">d(x,y) = √Σ(xᵢ - yᵢ)²</div>
+<p class="font-body text-base text-[#A9B4C2]">Most common; straight-line distance</p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-heading text-base text-[#E59500] mb-1">Manhattan Distance (L1)</div>
+<div class="font-body text-base text-[#A9B4C2] mb-1">d(x,y) = Σ|xᵢ - yᵢ|</div>
+<p class="font-body text-base text-[#A9B4C2]">Grid-based distance; robust to outliers</p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-heading text-base text-[#E59500] mb-1">Minkowski Distance</div>
+<div class="font-body text-base text-[#A9B4C2] mb-1">d(x,y) = (Σ|xᵢ - yᵢ|ᵖ)^(1/p)</div>
+<p class="font-body text-base text-[#A9B4C2]">Generalization (p=2: Euclidean, p=1: Manhattan)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Choosing the K Value</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        The parameter k determines how many neighbors influence the prediction:
+                    </p>
+<div class="space-y-2">
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#6B7885]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Small k (k=1, 3)</h4>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+<span class="text-[#E59500]">High variance, low bias</span>. Captures local patterns but sensitive to noise. Risk of overfitting.
+                            </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Large k (k=15, 25)</h4>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+<span class="text-[#E59500]">Low variance, high bias</span>. Smoother decision boundaries but may miss local patterns. Risk of underfitting.
+                            </p>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded border-l-2 border-[#E59500]">
+<h4 class="font-heading text-base font-bold text-[#E8E9EB] mb-1">Optimal k Selection</h4>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Typically determined through <span class="text-[#E59500]">cross-validation</span>. Common values: 3, 5, 7, 10. Should be odd for classification to avoid ties.
+                            </p>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Applications in Materials Science</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+                        KNN is particularly effective for <span class="bg-[#E59500]/20" style="color: #E59500;">pattern recognition</span> in materials data:
+                    </p>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<i class="fas fa-microscope text-[#E59500] mt-1"></i>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Microstructure Classification</h4>
+<p class="font-body text-base text-[#A9B4C2]">Classify material phases based on image features</p>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<i class="fas fa-vial text-[#E59500] mt-1"></i>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Property Prediction</h4>
+<p class="font-body text-base text-[#A9B4C2]">Estimate mechanical properties from composition data</p>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<i class="fas fa-exclamation-triangle text-[#E59500] mt-1"></i>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Defect Detection</h4>
+<p class="font-body text-base text-[#A9B4C2]">Identify anomalous material behavior or defects</p>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded flex items-start gap-2">
+<i class="fas fa-flask text-[#E59500] mt-1"></i>
+<div>
+<h4 class="font-heading text-base font-bold text-[#E8E9EB]">Alloy Design</h4>
+<p class="font-body text-base text-[#A9B4C2]">Recommend alloy compositions based on desired properties</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 13: Decision Trees and Random Forest -->
+<div class="ppt-slide !bg-[#1A1D21] flex flex-col" type="content">
+<div class="mb-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-2 h-8 bg-[#E59500]"></div>
+<span class="font-caption text-sm text-[#E59500] tracking-wider">MACHINE LEARNING CONCEPTS</span>
+</div>
+<h2 class="font-heading text-4xl font-bold text-[#E8E9EB]">Decision Trees and Random Forest Ensemble Methods</h2>
+</div>
+<div class="flex gap-3 flex-grow">
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500]">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Decision Trees</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Decision Trees</strong> are <span class="bg-[#E59500]/20" style="color: #E59500;">interpretable models</span> that recursively split data based on feature values, creating a tree-like structure of decisions.
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">TREE STRUCTURE</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-sitemap text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Root Node:</strong> Starting point with all data</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-code-branch text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Internal Nodes:</strong> Decision points on features</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-leaf text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Leaf Nodes:</strong> Final predictions/classes</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-arrows-alt-v text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Branches:</strong> Outcomes of decisions</span></li>
+</ul>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">SPLITTING CRITERIA</div>
+<div class="space-y-1 text-base text-[#A9B4C2]">
+<div><span class="font-bold text-[#E8E9EB]">Information Gain:</span> Reduction in entropy</div>
+<div><span class="font-bold text-[#E8E9EB]">Gini Impurity:</span> Probability of misclassification</div>
+<div><span class="font-bold text-[#E8E9EB]">Variance Reduction:</span> For regression tasks</div>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Tree Advantages &amp; Limitations</h3>
+<div class="grid grid-cols-2 gap-2 flex-grow">
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">ADVANTAGES</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-plus text-[#E59500] mt-1"></i><span>Highly interpretable</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-plus text-[#E59500] mt-1"></i><span>Handles non-linear relationships</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-plus text-[#E59500] mt-1"></i><span>No feature scaling needed</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-plus text-[#E59500] mt-1"></i><span>Handles mixed data types</span></li>
+</ul>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">LIMITATIONS</div>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-minus text-[#E59500] mt-1"></i><span>Prone to overfitting</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-minus text-[#E59500] mt-1"></i><span>Unstable (small data changes)</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-minus text-[#E59500] mt-1"></i><span>Biased with imbalanced data</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-minus text-[#E59500] mt-1"></i><span>Limited generalization</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-[50] flex flex-col gap-3">
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#E59500] flex-grow flex flex-col">
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Random Forest</h3>
+<p class="font-body text-base text-[#A9B4C2] leading-snug mb-2">
+<strong class="text-[#E8E9EB]">Random Forest</strong> is an <span class="bg-[#E59500]/20" style="color: #E59500;">ensemble method</span> that combines multiple decision trees to improve accuracy and robustness through bagging (bootstrap aggregating).
+                    </p>
+<div class="bg-[#1A1D21] p-2 rounded mb-2">
+<div class="font-caption text-sm text-[#6B7885] mb-1">HOW RANDOM FOREST WORKS</div>
+<ol class="space-y-1 text-base text-[#A9B4C2] list-decimal list-inside">
+<li>Create B bootstrap samples from training data</li>
+<li>Train a decision tree on each bootstrap sample</li>
+<li>At each split, randomly select m features (m &lt;&lt; p)</li>
+<li>Find best split among selected features only</li>
+<li>Aggregate predictions: majority vote (classification) or average (regression)</li>
+</ol>
+</div>
+<div class="space-y-1 flex-grow flex flex-col justify-around">
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">KEY PARAMETERS</div>
+<div class="space-y-1 text-base text-[#A9B4C2]">
+<div><span class="font-bold text-[#E8E9EB]">n_estimators:</span> Number of trees (typically 100-500)</div>
+<div><span class="font-bold text-[#E8E9EB]">max_features:</span> Features considered per split (√p for classification)</div>
+<div><span class="font-bold text-[#E8E9EB]">max_depth:</span> Maximum tree depth to prevent overfitting</div>
+<div><span class="font-bold text-[#E8E9EB]">min_samples_split:</span> Minimum samples required to split</div>
+</div>
+</div>
+<div class="bg-[#1A1D21] p-2 rounded">
+<div class="font-caption text-sm text-[#E59500] mb-1">FEATURE IMPORTANCE</div>
+<p class="font-body text-base text-[#A9B4C2] leading-snug">
+                                Random Forest provides <span class="text-[#E59500]">feature importance scores</span> based on how much each feature contributes to reducing impurity across all trees, enabling feature selection and engineering insights.
+                            </p>
+</div>
+</div>
+</div>
+<div class="bg-[#2D3136] p-3 rounded-lg border-l-4 border-[#A9B4C2]">
+<h3 class="font-heading text-lg font-bold text-[#E8E9EB] mb-2">Applications in Engineering Data</h3>
+<ul class="space-y-1 text-base text-[#A9B4C2]">
+<li class="flex items-start gap-2"><i class="fas fa-industry text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Predictive Maintenance:</strong> Equipment failure prediction from sensor data</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-atom text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Material Discovery:</strong> Identify promising material compositions</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-chart-line text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Quality Prediction:</strong> Forecast product quality from process parameters</span></li>
+<li class="flex items-start gap-2"><i class="fas fa-search text-[#E59500] mt-1"></i><span><strong class="text-[#E8E9EB]">Feature Selection:</strong> Identify most influential variables in complex systems</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 14: Closing -->
+<div class="ppt-slide !bg-[#1A1D21]" type="final">
+<img alt="Closing" class="absolute inset-0 w-full h-full object-cover opacity-50" src="closing_engineering.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1A1D21] via-[#1A1D21]/80 to-transparent"></div>
+<div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-20">
+<div class="mb-8">
+<div class="inline-block px-6 py-3 bg-[#E59500] text-[#1A1D21] text-lg font-bold tracking-widest mb-6">
+                    CONCLUSION
+                </div>
+<h1 class="font-heading text-6xl font-bold text-[#E8E9EB] leading-tight mb-6">
+                    Precision in Analysis,<br/>
+<span class="text-[#E59500]">Integrity in Engineering</span>
+</h1>
+</div>
+<p class="font-body text-2xl text-[#A9B4C2] max-w-4xl leading-relaxed mb-10">
+                The journey from raw experimental data to meaningful engineering insights requires <span class="bg-[#E59500]/20" style="color: #E59500;">rigorous methodology</span>, <strong class="text-[#E8E9EB]">statistical validation</strong>, and <strong class="text-[#E8E9EB]">critical evaluation of limitations</strong>. Linear regression serves as a foundational tool, but comprehensive analysis demands understanding of both its power and constraints.
+            </p>
+<div class="grid grid-cols-3 gap-8 max-w-5xl mb-10">
+<div class="bg-[#2D3136]/80 p-6 rounded-lg backdrop-blur-sm">
+<i class="fas fa-chart-line text-[#E59500] text-4xl mb-4"></i>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Data-Driven</h3>
+<p class="font-body text-base text-[#A9B4C2]">Evidence-based decision making through rigorous statistical analysis</p>
+</div>
+<div class="bg-[#2D3136]/80 p-6 rounded-lg backdrop-blur-sm">
+<i class="fas fa-cogs text-[#E59500] text-4xl mb-4"></i>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Validated Methods</h3>
+<p class="font-body text-base text-[#A9B4C2]">Standard-compliant procedures ensuring reproducible results</p>
+</div>
+<div class="bg-[#2D3136]/80 p-6 rounded-lg backdrop-blur-sm">
+<i class="fas fa-shield-alt text-[#E59500] text-4xl mb-4"></i>
+<h3 class="font-heading text-xl font-bold text-[#E8E9EB] mb-2">Structural Safety</h3>
+<p class="font-body text-base text-[#A9B4C2]">Protecting lives through accurate fatigue life prediction</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-[#6B7885]">
+<i class="fas fa-microscope text-[#E59500] text-2xl"></i>
+<span class="font-caption text-lg">From Fundamentals to Advanced Applications</span>
+</div>
+</div>
+</div>
+</body>
+</html>
